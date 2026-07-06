@@ -1,0 +1,215 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_prerequisitemap/main
+
+    Learner pathway view with per-course status and activity progress.
+
+    Context variables required for this template:
+    * empty boolean Whether there is no pathway to display.
+    * percent int Overall pathway completion percentage.
+    * done int Number of completed courses.
+    * total int Total number of courses in the pathway.
+    * stages array List of stage objects, each with a label and nodes.
+
+    Example context (json):
+    {
+        "empty": false,
+        "percent": 50,
+        "done": 1,
+        "total": 2,
+        "stages": [
+            {
+                "label": "Stage 1",
+                "nodes": [
+                    {
+                        "id": 2,
+                        "fullname": "Intro course",
+                        "url": "https://example.com/course/view.php?id=2",
+                        "state": "completed",
+                        "stateicon": "fa fa-check-circle",
+                        "statelabel": "Completed",
+                        "islocked": false,
+                        "iscompleted": true,
+                        "hasactivities": false,
+                        "hasrequired": false,
+                        "activitytotal": 0,
+                        "activitycompleted": 0,
+                        "activitypercent": 0,
+                        "activityrequired": 0,
+                        "activityrequiredcompleted": 0,
+                        "activities": []
+                    }
+                ]
+            }
+        ]
+    }
+}}
+<div class="block_prerequisitemap" data-region="prerequisitemap">
+    {{#empty}}
+        <div class="prereqmap-empty">
+            <i class="fa fa-info-circle" aria-hidden="true"></i>
+            <p>{{#str}}emptypathway, block_prerequisitemap{{/str}}</p>
+        </div>
+    {{/empty}}
+
+    {{^empty}}
+        <div class="prereqmap-header">
+            <div class="prereqmap-title">
+                <h5>{{#str}}learningpathway, block_prerequisitemap{{/str}}</h5>
+                <span class="prereqmap-progress-text">
+                    {{#str}}pathwayprogress, block_prerequisitemap, {"done": {{done}}, "total": {{total}}}{{/str}}
+                </span>
+            </div>
+
+            <div class="prereqmap-progressbar-container">
+                <div class="prereqmap-progressbar" role="progressbar"
+                     aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100"
+                     aria-label="{{#str}}percentcomplete, block_prerequisitemap, {{percent}}{{/str}}">
+                    <div class="prereqmap-progressfill" style="width: {{percent}}%"></div>
+                </div>
+                <div class="prereqmap-progress-percent">{{percent}}%</div>
+            </div>
+        </div>
+
+        <div class="prereqmap-stages-container">
+            {{#stages}}
+                <div class="prereqmap-stage">
+                    <div class="prereqmap-stage-header">
+                        <h6 class="prereqmap-stage-label">{{label}}</h6>
+                    </div>
+
+                    <div class="prereqmap-nodes-grid">
+                        {{#nodes}}
+                            <div class="prereqmap-card prereqmap-state-{{state}}" data-courseid="{{id}}">
+                                <div class="prereqmap-card-icon">
+                                    <i class="{{stateicon}}" aria-hidden="true"></i>
+                                </div>
+
+                                <div class="prereqmap-card-content">
+                                    <a href="{{url}}" class="prereqmap-card-title">{{fullname}}</a>
+                                    <span class="prereqmap-card-status">{{statelabel}}</span>
+                                </div>
+
+                                {{#hasactivities}}
+                                    {{^islocked}}
+                                        <div class="prereqmap-card-progress-mini">
+                                            <div class="prereqmap-progress-mini-bar">
+                                                <div class="prereqmap-progress-mini-fill prereqmap-progress-state-{{state}}"
+                                                     style="width: {{activitypercent}}%"></div>
+                                            </div>
+                                            <span class="prereqmap-progress-mini-text">{{activitypercent}}%</span>
+                                        </div>
+                                    {{/islocked}}
+
+                                    <details class="prereqmap-card-activities">
+                                        <summary class="prereqmap-activities-toggle prereqmap-activities-state-{{state}}"
+                                                 title="{{#str}}toggleactivities, block_prerequisitemap{{/str}}">
+                                            <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                                            <span>{{#str}}activitiescount, block_prerequisitemap, {{activitytotal}}{{/str}}</span>
+                                            <span class="prereqmap-activity-count">{{activitycompleted}}/{{activitytotal}}</span>
+                                        </summary>
+
+                                        <div class="prereqmap-activities-list prereqmap-activities-state-{{state}}">
+                                            {{#activities}}
+                                                <div class="prereqmap-activity {{#completed}}completed{{/completed}}">
+                                                    {{#islocked}}
+                                                        <i class="fa fa-lock" aria-hidden="true"></i>
+                                                        <span class="prereqmap-activity-locked">{{name}}</span>
+                                                    {{/islocked}}
+                                                    {{#showlink}}
+                                                        <i class="fa {{#completed}}fa-check-circle{{/completed}}{{^completed}}fa-circle-o{{/completed}}"
+                                                           aria-hidden="true"></i>
+                                                        <a href="{{url}}">{{name}}</a>
+                                                    {{/showlink}}
+                                                    {{#required}}
+                                                        <span class="prereqmap-activity-badge-required">
+                                                            {{#str}}requiredbadge, block_prerequisitemap{{/str}}
+                                                        </span>
+                                                    {{/required}}
+                                                </div>
+                                            {{/activities}}
+
+                                            {{^islocked}}
+                                                <div class="prereqmap-activity-progress">
+                                                    <div class="prereqmap-progress-bar-bg">
+                                                        <div class="prereqmap-progress-bar-fill prereqmap-progress-state-{{state}}"
+                                                             style="width: {{activitypercent}}%"></div>
+                                                    </div>
+                                                    <span class="prereqmap-progress-text">
+                                                        {{#str}}activityprogress, block_prerequisitemap, {"completed": {{activitycompleted}}, "total": {{activitytotal}}, "percent": {{activitypercent}}}{{/str}}
+                                                    </span>
+
+                                                    {{#hasrequired}}
+                                                        <div class="prereqmap-completion-status {{state}}">
+                                                            {{#iscompleted}}
+                                                                <i class="fa fa-check-circle" aria-hidden="true"></i>
+                                                                <span>{{#str}}coursecomplete, block_prerequisitemap, {"completed": {{activityrequiredcompleted}}, "required": {{activityrequired}}}{{/str}}</span>
+                                                            {{/iscompleted}}
+                                                            {{^iscompleted}}
+                                                                <i class="fa fa-circle-o" aria-hidden="true"></i>
+                                                                <span>{{#str}}requiredprogress, block_prerequisitemap, {"completed": {{activityrequiredcompleted}}, "required": {{activityrequired}}}{{/str}}</span>
+                                                            {{/iscompleted}}
+                                                        </div>
+                                                    {{/hasrequired}}
+                                                </div>
+                                            {{/islocked}}
+                                        </div>
+                                    </details>
+                                {{/hasactivities}}
+
+                                {{^hasactivities}}
+                                    <div class="prereqmap-card-activities">
+                                        <div class="prereqmap-activities-empty">
+                                            {{#str}}noactivities, block_prerequisitemap{{/str}}
+                                        </div>
+                                    </div>
+                                {{/hasactivities}}
+                            </div>
+                        {{/nodes}}
+                    </div>
+
+                    <div class="prereqmap-stage-connector" aria-hidden="true">
+                        <i class="fa fa-arrow-down"></i>
+                    </div>
+                </div>
+            {{/stages}}
+        </div>
+
+        <div class="prereqmap-legend">
+            <h6 class="prereqmap-legend-title">{{#str}}statuslegend, block_prerequisitemap{{/str}}</h6>
+            <div class="prereqmap-legend-items">
+                <div class="prereqmap-legend-item">
+                    <span class="prereqmap-legend-icon completed"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
+                    <span>{{#str}}statecompleted, block_prerequisitemap{{/str}}</span>
+                </div>
+                <div class="prereqmap-legend-item">
+                    <span class="prereqmap-legend-icon inprogress"><i class="fa fa-spinner" aria-hidden="true"></i></span>
+                    <span>{{#str}}stateinprogress, block_prerequisitemap{{/str}}</span>
+                </div>
+                <div class="prereqmap-legend-item">
+                    <span class="prereqmap-legend-icon available"><i class="fa fa-circle-o" aria-hidden="true"></i></span>
+                    <span>{{#str}}stateavailable, block_prerequisitemap{{/str}}</span>
+                </div>
+                <div class="prereqmap-legend-item">
+                    <span class="prereqmap-legend-icon locked"><i class="fa fa-lock" aria-hidden="true"></i></span>
+                    <span>{{#str}}statelocked, block_prerequisitemap{{/str}}</span>
+                </div>
+            </div>
+        </div>
+    {{/empty}}
+</div>

@@ -1,0 +1,625 @@
+/* Block Prerequisitemap - Complete Styling */
+
+.block_prerequisitemap {
+    width: 100%;
+    font-family: inherit;
+}
+
+.block_prerequisitemap .prereqmap-empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: #999;
+    background: #f9f9f9;
+    border-radius: 4px;
+}
+
+.block_prerequisitemap .prereqmap-header {
+    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+    color: white;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.block_prerequisitemap .prereqmap-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.block_prerequisitemap .prereqmap-title h5 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.block_prerequisitemap .prereqmap-progress-text {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+.block_prerequisitemap .prereqmap-progressbar-container {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.block_prerequisitemap .prereqmap-progressbar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.block_prerequisitemap .prereqmap-progressfill {
+    height: 100%;
+    background: #4caf50;
+    border-radius: 8px;
+}
+
+.block_prerequisitemap .prereqmap-progress-percent {
+    color: white;
+    font-weight: 600;
+    min-width: 35px;
+    text-align: right;
+    font-size: 0.75rem;
+}
+
+/* STAGES */
+.block_prerequisitemap .prereqmap-stages-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.block_prerequisitemap .prereqmap-stage {
+    margin-bottom: 0.5rem;
+}
+
+.block_prerequisitemap .prereqmap-stage-header {
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.block_prerequisitemap .prereqmap-stage-label {
+    margin: 0;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555;
+}
+
+/* GRID */
+.block_prerequisitemap .prereqmap-nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+@media (max-width: 480px) {
+    .block_prerequisitemap .prereqmap-nodes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CARDS */
+.block_prerequisitemap .prereqmap-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.6rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background: white;
+}
+
+.block_prerequisitemap .prereqmap-card:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.block_prerequisitemap .prereqmap-card-icon {
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+.block_prerequisitemap .prereqmap-card-content {
+    text-align: center;
+}
+
+.block_prerequisitemap .prereqmap-card-title {
+    display: block;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #333;
+    text-decoration: none;
+    line-height: 1.2;
+}
+
+.block_prerequisitemap .prereqmap-card-title:hover {
+    color: #0d47a1;
+}
+
+.block_prerequisitemap .prereqmap-card-status {
+    display: block;
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 0.2rem;
+}
+
+/* PROGRESS MINI BAR - Near Title */
+.block_prerequisitemap .prereqmap-card-progress-mini {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    padding: 0.3rem;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 3px;
+    margin-top: 0.2rem;
+}
+
+.block_prerequisitemap .prereqmap-progress-mini-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.block_prerequisitemap .prereqmap-progress-mini-fill {
+    height: 100%;
+    border-radius: 2px;
+}
+
+.block_prerequisitemap .prereqmap-progress-mini-text {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: #666;
+    min-width: 22px;
+    text-align: right;
+}
+
+/* STATE COLORS */
+.block_prerequisitemap .prereqmap-state-completed {
+    border-color: #81c784;
+    border-left: 3px solid #4caf50;
+    background: #f1f8f6;
+}
+
+.block_prerequisitemap .prereqmap-state-completed .prereqmap-card-icon {
+    color: #4caf50;
+}
+
+.block_prerequisitemap .prereqmap-state-inprogress {
+    border-color: #64b5f6;
+    border-left: 3px solid #1976d2;
+    background: #f3f8ff;
+}
+
+.block_prerequisitemap .prereqmap-state-inprogress .prereqmap-card-icon {
+    color: #1976d2;
+}
+
+.block_prerequisitemap .prereqmap-state-available {
+    border-color: #fdd835;
+    border-left: 3px solid #f57f17;
+    background: #fffef5;
+}
+
+.block_prerequisitemap .prereqmap-state-available .prereqmap-card-icon {
+    color: #f57f17;
+}
+
+.block_prerequisitemap .prereqmap-state-locked {
+    border-color: #ef5350;
+    border-left: 3px solid #d32f2f;
+    background: #faf5f5;
+    opacity: 0.85;
+}
+
+.block_prerequisitemap .prereqmap-state-locked .prereqmap-card-icon {
+    color: #d32f2f;
+}
+
+.block_prerequisitemap .prereqmap-state-locked .prereqmap-card-title {
+    color: #999;
+}
+
+/* ACTIVITIES SECTION */
+.block_prerequisitemap .prereqmap-card-activities {
+    margin-top: 0.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 0.4rem;
+}
+
+/* Toggle Button with activity count */
+.block_prerequisitemap .prereqmap-activities-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.3rem 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #555;
+    font-family: inherit;
+    width: 100%;
+    text-align: left;
+}
+
+.block_prerequisitemap .prereqmap-activities-toggle:hover {
+    color: #0d47a1;
+}
+
+.block_prerequisitemap .prereqmap-activity-count {
+    margin-left: auto;
+    font-size: 0.6rem;
+    color: #999;
+    min-width: 30px;
+    text-align: right;
+}
+
+/* Activities sections with state colors */
+.block_prerequisitemap .prereqmap-activities-state-locked {
+    color: #d32f2f;
+}
+
+.block_prerequisitemap .prereqmap-activities-state-completed {
+    color: #4caf50;
+}
+
+.block_prerequisitemap .prereqmap-activities-state-inprogress {
+    color: #1976d2;
+}
+
+.block_prerequisitemap .prereqmap-activities-state-available {
+    color: #f57f17;
+}
+
+/* Activities list */
+.block_prerequisitemap .prereqmap-activities-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.3rem;
+    padding: 0.4rem;
+    border-radius: 4px;
+}
+
+/* The activity list uses a native <details>/<summary> disclosure widget, so no
+   JavaScript is required for the expand/collapse behaviour. */
+.block_prerequisitemap .prereqmap-activities-toggle {
+    list-style: none;
+    cursor: pointer;
+}
+
+.block_prerequisitemap .prereqmap-activities-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.block_prerequisitemap .prereqmap-activities-toggle::marker {
+    content: "";
+}
+
+.block_prerequisitemap details[open] > .prereqmap-activities-toggle .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Locked activities section styling */
+.block_prerequisitemap .prereqmap-activities-list.prereqmap-activities-state-locked {
+    background: #faf5f5;
+    border: 1px solid #ef5350;
+}
+
+/* Completed activities section styling */
+.block_prerequisitemap .prereqmap-activities-list.prereqmap-activities-state-completed {
+    background: #f1f8f6;
+    border: 1px solid #81c784;
+}
+
+/* In-progress activities section styling */
+.block_prerequisitemap .prereqmap-activities-list.prereqmap-activities-state-inprogress {
+    background: #f3f8ff;
+    border: 1px solid #64b5f6;
+}
+
+/* Available activities section styling */
+.block_prerequisitemap .prereqmap-activities-list.prereqmap-activities-state-available {
+    background: #fffef5;
+    border: 1px solid #fdd835;
+}
+
+/* Activity items */
+.block_prerequisitemap .prereqmap-activity {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border-radius: 3px;
+    background: white;
+    border-left: 2px solid #ddd;
+    font-size: 0.6rem;
+    align-items: flex-start;
+}
+
+.block_prerequisitemap .prereqmap-activity.completed {
+    border-left-color: #4caf50;
+    background: #f1f8f6;
+}
+
+.block_prerequisitemap .prereqmap-activity i {
+    font-size: 0.65rem;
+    min-width: 12px;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+    color: #ddd;
+}
+
+.block_prerequisitemap .prereqmap-activity.completed i {
+    color: #4caf50;
+}
+
+.block_prerequisitemap .prereqmap-activity a {
+    color: #333;
+    text-decoration: none;
+    flex: 1;
+    word-break: break-word;
+    line-height: 1.1;
+}
+
+.block_prerequisitemap .prereqmap-activity a:hover {
+    color: #0d47a1;
+    text-decoration: underline;
+}
+
+/* Locked activity - NOT clickable */
+.block_prerequisitemap .prereqmap-activity-locked {
+    color: #999;
+    cursor: not-allowed;
+    font-style: italic;
+    text-decoration: none;
+    flex: 1;
+    word-break: break-word;
+    line-height: 1.1;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-locked {
+    border-left: 2px solid #d32f2f;
+    background: #fef8f8;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-locked * {
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-locked i {
+    color: #d32f2f;
+}
+
+/* State-specific activity colors */
+.block_prerequisitemap .prereqmap-activity-state-completed {
+    border-left-color: #81c784;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-completed.completed i {
+    color: #4caf50;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-inprogress {
+    border-left-color: #64b5f6;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-inprogress a {
+    color: #1976d2;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-inprogress.completed i {
+    color: #1976d2;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-available {
+    border-left-color: #fdd835;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-available a {
+    color: #f57f17;
+}
+
+.block_prerequisitemap .prereqmap-activity-state-available.completed i {
+    color: #f57f17;
+}
+
+.block_prerequisitemap .prereqmap-activities-empty {
+    padding: 0.3rem;
+    font-size: 0.65rem;
+    color: #999;
+    text-align: center;
+    font-style: italic;
+}
+
+/* ACTIVITY PROGRESS INDICATOR */
+.block_prerequisitemap .prereqmap-activity-progress {
+    margin-top: 0.4rem;
+    padding: 0.4rem;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.block_prerequisitemap .prereqmap-progress-bar-bg {
+    height: 6px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.3rem;
+}
+
+.block_prerequisitemap .prereqmap-progress-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Progress bar color by state */
+.block_prerequisitemap .prereqmap-progress-state-completed {
+    background: #4caf50;
+}
+
+.block_prerequisitemap .prereqmap-progress-state-inprogress {
+    background: #1976d2;
+}
+
+.block_prerequisitemap .prereqmap-progress-state-available {
+    background: #f57f17;
+}
+
+.block_prerequisitemap .prereqmap-progress-text {
+    display: block;
+    font-size: 0.6rem;
+    color: #666;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* CONNECTOR */
+.block_prerequisitemap .prereqmap-stage-connector {
+    text-align: center;
+    padding: 0.3rem 0;
+    color: #ddd;
+    font-size: 0.9rem;
+}
+
+.block_prerequisitemap .prereqmap-stage:last-child .prereqmap-stage-connector {
+    display: none;
+}
+
+/* LEGEND */
+.block_prerequisitemap .prereqmap-legend {
+    background: #f5f5f5;
+    padding: 0.7rem;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+    margin-top: 0.8rem;
+}
+
+.block_prerequisitemap .prereqmap-legend-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.block_prerequisitemap .prereqmap-legend-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+.block_prerequisitemap .prereqmap-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.7rem;
+    color: #333;
+}
+
+.block_prerequisitemap .prereqmap-legend-item i {
+    font-size: 0.85rem;
+    min-width: 16px;
+}
+
+.block_prerequisitemap .prereqmap-legend-item i.fa-check-circle {
+    color: #4caf50;
+}
+
+.block_prerequisitemap .prereqmap-legend-item i.fa-spinner {
+    color: #1976d2;
+}
+
+.block_prerequisitemap .prereqmap-legend-item i.fa-circle-o {
+    color: #f57f17;
+}
+
+.block_prerequisitemap .prereqmap-legend-item i.fa-lock {
+    color: #d32f2f;
+}
+
+/* REQUIRED BADGE ONLY */
+.block_prerequisitemap .prereqmap-activity-badge-required {
+    display: inline-block;
+    font-size: 0.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgb(255, 2, 2);
+    border-radius: 3px;
+    margin-left: 0.4rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+/* COMPLETION STATUS MESSAGE */
+.block_prerequisitemap .prereqmap-completion-status {
+    margin-top: 0.4rem;
+    padding: 0.35rem;
+    border-radius: 3px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.block_prerequisitemap .prereqmap-completion-status i {
+    font-size: 0.65rem;
+    min-width: 12px;
+}
+
+.block_prerequisitemap .prereqmap-completion-status.completed {
+    background: #f1f8f6;
+    border: 1px solid #81c784;
+    color: #2e7d32;
+}
+
+.block_prerequisitemap .prereqmap-completion-status.completed i {
+    color: #4caf50;
+}
+
+.block_prerequisitemap .prereqmap-completion-status.inprogress {
+    background: #f3f8ff;
+    border: 1px solid #64b5f6;
+    color: #1565c0;
+}
+
+.block_prerequisitemap .prereqmap-completion-status.inprogress i {
+    color: #1976d2;
+}
+
+.block_prerequisitemap .prereqmap-completion-status.available {
+    background: #fffef5;
+    border: 1px solid #fdd835;
+    color: #f57f17;
+}
+
+.block_prerequisitemap .prereqmap-completion-status.available i {
+    color: #f57f17;
+}
+
+.block_prerequisitemap .prereqmap-completion-status.locked {
+    background: #faf5f5;
+    border: 1px solid #ef5350;
+    color: #d32f2f;
+}
+
+.block_prerequisitemap .prereqmap-completion-status.locked i {
+    color: #d32f2f;
+}
